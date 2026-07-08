@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books - Story Castle</title>
+  <link rel="icon" href="images/s.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Animation libraries -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+  <style>
+    footer {
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 11px 0;
+      color: #fff;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+    
+    .books-page {
+      padding-bottom: 70px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar Section -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <a class="navbar-brand" href="#">
+      <img src="images/logo.jpg" alt="Story Castle Logo"> Story Castle
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="books.html">Books</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="rental.html">Rentals</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Book Page Container -->
+  <div class="container my-4 books-page">
+    <h2>Available Books 📖🦜</h2>
+    <div class="row" id="books-list"></div>
+
+    <nav aria-label="Page navigation">
+      <ul class="pagination justify-content-center mt-4">
+        <li class="page-item">
+          <a class="page-link" href="javascript:void(0);" onclick="changePage(currentPage - 1)">Previous</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="javascript:void(0);" onclick="changePage(currentPage + 1)">Next</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    &copy; 2025 Story Castle. All rights reserved.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const books = [
+      {id: 1, name: 'Book 1', price: 18.00, image: "images/book1.jpg"},
+      {id: 2, name: 'Book 2', price: 20.00, image: "images/book2.jpg"},
+      {id: 3, name: 'Book 3', price: 18.00, image: "images/book3.jpg"},
+      {id: 4, name: 'Book 4', price: 22.00, image: "images/book4.jpg"},
+      {id: 5, name: 'Book 5', price: 25.00, image: "images/book5.jpg"},
+      {id: 6, name: 'Book 6', price: 16.00, image: "images/book6.jpg"},
+      {id: 7, name: 'Book 7', price: 19.00, image: "images/book7.jpg"},
+      {id: 8, name: 'Book 8', price: 17.00, image: "images/book8.jpg"},
+      {id: 9, name: 'Book 9', price: 21.00, image: "images/book9.jpg"},
+      {id: 10, name: 'Book 10', price: 14.00, image: "images/book10.jpg"},
+      {id: 11, name: 'Book 11', price: 20.00, image: "images/book11.jpg"},
+      {id: 12, name: 'Book 12', price: 19.00, image: "images/book12.jpg"}
+    ];
+
+    let currentPage = 1;
+
+    function renderBooks(page) {
+      const booksPerPage = 4;
+      const start = (page - 1) * booksPerPage;
+      const end = start + booksPerPage;
+      const booksToRender = books.slice(start, end);
+
+      const booksList = document.getElementById("books-list");
+      booksList.innerHTML = ''; // Clear current list
+
+      booksToRender.forEach(book => {
+        const bookCard = document.createElement("div");
+        bookCard.className = "col-md-3 mb-4";
+        bookCard.innerHTML = `
+          <div class="card h-100">
+            <img src="${book.image}" class="card-img-top" alt="Book Image">
+            <div class="card-body">
+              <h5 class="card-title">${book.name}</h5>
+              <p class="card-text">$${book.price.toFixed(2)}</p>
+              <button class="btn btn-primary w-100" onclick="addToCart(${book.id})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        booksList.appendChild(bookCard);
+      });
+    }
+
+    function changePage(page) {
+      const totalPages = Math.ceil(books.length / 4);
+      if (page < 1 || page > totalPages) return;
+      currentPage = page;
+      renderBooks(currentPage);
+    }
+
+    function addToCart(bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (book) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.push(book);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`${book.name} has been added to your cart.`);
+      }
+    }
+
+    renderBooks(currentPage);
+  </script>
+</body>
+</html>
